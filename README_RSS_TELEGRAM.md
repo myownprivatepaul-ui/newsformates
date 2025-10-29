@@ -59,22 +59,51 @@ TRANSLATE_API_URL=https://libretranslate.de
 - When enabled, the bot will translate non-Cyrillic titles to Russian via LibreTranslate before posting. If translation fails, it posts the original title.
 - You can point `TRANSLATE_API_URL` to your own LibreTranslate instance or another compatible endpoint.
 
-### 8) Deploy to Render (24/7, recommended)
+### 8) Avoid posting old backlog (optional)
+- Skip history on first run (useful after adding new feeds like YouTube):
+```
+SKIP_HISTORY_ON_FIRST_RUN=true
+```
+On first launch with an empty store, the bot will mark current items as already seen and start posting only new ones.
+
+- Drop items older than N hours:
+```
+MAX_ITEM_AGE_HOURS=24
+```
+Items older than the threshold will be ignored and marked as seen.
+
+### 9) Twitter/X via Nitter (optional)
+- In `bot.js`, add usernames (without @) to `TWITTER_USERNAMES`:
+```
+const TWITTER_USERNAMES = [
+  'Variety',
+  'THR',
+  'DEADLINE'
+];
+```
+- The bot fetches `NITTER_BASE/<username>/rss` and converts tweet links to `https://x.com/<username>/status/<id>`.
+- Optional env to change Nitter instance:
+```
+NITTER_BASE=https://nitter.net
+```
+Caveats: Nitter instances can be rate-limited or unstable; if your chosen instance is down, switch `NITTER_BASE` to another public instance or host your own.
+
+### 10) Deploy to Render (24/7, recommended)
 - This repo contains `render.yaml`. Steps:
   1. Push the repo to GitHub.
   2. On Render → New → Blueprint → connect your repo.
   3. Set env vars in the service:
      - `BOT_TOKEN`, `CHANNEL_ID` (required)
-     - optional: `TRANSLATE_*`
+     - optional: `TRANSLATE_*`, `SKIP_HISTORY_ON_FIRST_RUN`, `MAX_ITEM_AGE_HOURS`, `NITTER_BASE`
   4. A persistent disk is configured in `render.yaml`; history is kept at `/data/posted.json` via env `POSTED_PATH`.
   5. Deploy. The service runs as a Background Worker.
 
-### 9) Deploy to Railway (alternative)
+### 11) Deploy to Railway (alternative)
 - Steps:
   1. Push the repo to GitHub.
   2. On Railway → New Project → Deploy from GitHub.
   3. Service settings:
      - Start Command: `node bot.js`
      - Node runtime auto-detected (Nixpacks)
-  4. Add env vars: `BOT_TOKEN`, `CHANNEL_ID` (and `TRANSLATE_*` if used).
-  5. For dedupe persistence, add a Volume (if your plan supports it) and set env `POSTED_PATH=/data/posted.json`, mount the volume at `/data`.
+  4. Add env vars: `BOT_TOKEN`, `CHANNEL_ID` (and `TRANSLATE_*`, `SKIP_HISTORY_ON_FIRST_RUN`, `MAX_ITEM_AGE_HOURS`, `NITTER_BASE` if used).
+  5. For dedupe persistence, add a Volume and set env `POSTED_PATH=/data/posted.json`, mount the volume at `/data`.

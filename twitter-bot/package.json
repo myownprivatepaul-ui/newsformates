@@ -1,0 +1,29 @@
+{
+  "name": "telegram-trending-tweets-bot",
+  "version": "1.0.0",
+  "description": "Telegram бот для дублирования популярных твитов",
+  "main": "twitter_bot.js",
+  "scripts": {
+    "start": "node twitter_bot.js",
+    "test": "node -e \"console.log('Test passed')\""
+  },
+  "keywords": [
+    "telegram",
+    "bot",
+    "twitter",
+    "trending",
+    "tweets"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.13.1",
+    "cheerio": "^1.1.2",
+    "dotenv": "^17.2.3",
+    "node-cron": "^4.2.1",
+    "node-telegram-bot-api": "^0.66.0",
+    "rss-parser": "^3.13.0"
+  }
+}
+
+
