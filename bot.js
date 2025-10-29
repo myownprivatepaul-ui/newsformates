@@ -183,16 +183,16 @@ async function fetchRssItems() {
     const feedUrl = typeof source === 'string' ? source : source.feed;
     const allow = typeof source === 'object' && typeof source.allow === 'function' ? source.allow : null;
     return (async () => {
-      try {
-        const feed = await rssParser.parseURL(feedUrl);
+    try {
+      const feed = await rssParser.parseURL(feedUrl);
         const out = [];
-        for (const it of feed.items || []) {
+      for (const it of feed.items || []) {
           const norm = normalizeItem(it);
           if (!allow || allow(norm)) out.push(norm);
-        }
+      }
         return out;
-      } catch (err) {
-        console.error('RSS fetch failed:', feedUrl, err?.message || err);
+    } catch (err) {
+      console.error('RSS fetch failed:', feedUrl, err?.message || err);
         return [];
       }
     })();
@@ -238,11 +238,11 @@ async function translateToRussian(text) {
     const res = await axios.post(endpoint, body, { timeout: 12000, headers: { 'Content-Type': 'application/json' } });
     const translated = res?.data?.translatedText || '';
     return translated || text;
-  } catch (err) {
+    } catch (err) {
     console.error('Translation failed:', err?.message || err);
     return text;
+    }
   }
-}
 
 const sender = createSender({
   bot,
@@ -261,14 +261,14 @@ async function runOnce() {
   if (isRunning) return;
   isRunning = true;
   try {
-    const [rss, html] = await Promise.all([fetchRssItems(), fetchHtmlItems()]);
-    // Sort by time (desc) when available to prefer newest first
+  const [rss, html] = await Promise.all([fetchRssItems(), fetchHtmlItems()]);
+  // Sort by time (desc) when available to prefer newest first
     let all = [...rss, ...html].filter(x => x && x.id && x.title && x.url);
-    all.sort((a, b) => {
-      const ta = a.publishedAt ? new Date(a.publishedAt).getTime() : 0;
-      const tb = b.publishedAt ? new Date(b.publishedAt).getTime() : 0;
-      return tb - ta;
-    });
+  all.sort((a, b) => {
+    const ta = a.publishedAt ? new Date(a.publishedAt).getTime() : 0;
+    const tb = b.publishedAt ? new Date(b.publishedAt).getTime() : 0;
+    return tb - ta;
+  });
     // Apply age filter here (was inside sender before)
     if (MAX_ITEM_AGE_HOURS > 0) {
       const cutoff = Date.now() - MAX_ITEM_AGE_HOURS * 3600 * 1000;
