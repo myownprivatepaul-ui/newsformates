@@ -1,0 +1,25 @@
+services:
+  - type: worker
+    name: rss-telegram-bot
+    runtime: node
+    plan: starter
+    autoDeploy: true
+    buildCommand: "npm ci"
+    startCommand: "node bot.js"
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: CHANNEL_ID
+        sync: false
+      - key: TRANSLATE_ENABLED
+        sync: false
+      - key: TRANSLATE_API_URL
+        sync: false
+      - key: TRANSLATE_API_KEY
+        sync: false
+      - key: POSTED_PATH
+        value: "/data/posted.json"
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 1

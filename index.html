@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Каррент бит</title>
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">Каррент бит</div>
+      <div class="controls">
+        <input id="searchInput" class="search" type="search" placeholder="Поиск по песне, артисту, сервису..." />
+        <button id="popularBtn" class="btn" title="Топ-100 мест и исполнителей">Популярное</button>
+        <button id="locateBtn" class="btn">Моё местоположение</button>
+        <button id="mapThemeBtn" class="btn" title="Переключить тему карты">Тема карты</button>
+        
+      </div>
+    </header>
+
+    <main>
+      <div id="map"></div>
+    </main>
+
+    <div id="popularDropdown" class="dropdown" aria-hidden="true">
+      <div class="dropdown-header">Топ-100 исполнителей</div>
+      <ol id="artistsDropdownList" class="rank-list"></ol>
+    </div>
+
+    <dialog id="tagDialog">
+      <form id="tagForm" method="dialog">
+        <h3>Добавить тег</h3>
+        
+        <label>Ссылка на трек
+          <input id="urlInput" name="url" type="url" required placeholder="Ссылка из Я.Музыка, Spotify, VK и т.д." />
+        </label>
+        <div id="metaPreview" class="hint"></div>
+        <label>Песня (необязательно)
+          <input id="titleInput" name="title" type="text" placeholder="Название трека" />
+        </label>
+        <label>Артист (необязательно)
+          <input id="artistInput" name="artist" type="text" placeholder="Исполнитель" />
+        </label>
+        <label>Имя/логин (необязательно)
+          <input id="userInput" name="user" type="text" placeholder="Как вас подписать?" />
+        </label>
+        <label>Точность местоположения
+          <select id="precisionInput" name="precision">
+            <option value="exact">Точно (точные координаты)</option>
+            <option value="district" selected>Район (~1 км)</option>
+            <option value="city">Город (~10 км)</option>
+          </select>
+        </label>
+        <div id="precisionHint" class="hint" hidden>Внимание: точные координаты могут раскрывать дом или работу. Рекомендуем «Район» или «Город».</div>
+        <label>Видимость тега
+          <select id="visibilityInput" name="visibility">
+            <option value="private">Приватный (виден только вам)</option>
+            <option value="link">По ссылке</option>
+            <option value="public" selected>Публичный</option>
+          </select>
+        </label>
+        <label>Комментарий (необязательно)
+          <textarea id="commentInput" name="comment" rows="3" placeholder="Почему именно здесь?"></textarea>
+        </label>
+        <div class="hint">Этика: без оскорблений, мата, дискриминации и политических агитаций. Нарушающие комментарии не сохраняются.</div>
+        <menu class="dialog-actions">
+          <button type="reset" id="cancelBtn" value="cancel" class="btn secondary">Отмена</button>
+          <button type="submit" class="btn primary">Сохранить</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <template id="popupTemplate">
+      <div class="popup">
+        <div class="title"></div>
+        <div class="service"></div>
+        <div class="comment"></div>
+        <div class="actions">
+          <a class="open-link" target="_blank" rel="noopener">Открыть</a>
+          <button class="delete-tag btn-link">Удалить</button>
+        </div>
+      </div>
+    </template>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="./app.js" type="module"></script>
+  </body>
+  </html>
+
+
